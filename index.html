@@ -1,0 +1,140 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREE VÍDEO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: #000;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+        
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            will-change: transform;
+        }
+
+        /* Estilo base comum para os botões nos cantos */
+        .btn {
+            position: fixed;
+            bottom: 30px; /* Distância do fundo */
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 2147483647;
+            transition: all 0.3s ease;
+        }
+
+        /* Posicionamento Individual */
+        #switchBtn {
+            left: 30px; /* Canto inferior esquerdo */
+        }
+
+        #refreshBtn {
+            right: 30px; /* Canto inferior direito */
+        }
+
+        /* Opacidade ultra transparente para os ícones/setas */
+        .btn span {
+            font-size: 22px;
+            opacity: 0.15; 
+            filter: grayscale(100%);
+            transition: opacity 0.4s ease;
+        }
+
+        /* Visibilidade ao interagir */
+        .btn:hover span {
+            opacity: 0.5;
+        }
+
+        .btn:active {
+            transform: scale(0.85);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn:active span {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botão no Canto Esquerdo -->
+    <button id="switchBtn" class="btn" title="Alternar Site">
+        <span>🩸</span>
+    </button>
+
+    <!-- Botão no Canto Direito -->
+    <button id="refreshBtn" class="btn" title="Recarregar Vídeo">
+        <span>🔄</span>
+    </button>
+
+    <iframe id="mainFrame" src="https://beeg.com" allowfullscreen></iframe>
+
+    <script>
+        const frame = document.getElementById('mainFrame');
+
+        // Lógica de alternar site
+        document.getElementById('switchBtn').addEventListener('click', () => {
+            const isBeeg = frame.src.includes('beeg.com');
+            frame.src = isBeeg ? 'https://xfree.com' : 'https://beeg.com';
+        }, { passive: true });
+
+        // Lógica de atualizar
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            frame.src = frame.src;
+        }, { passive: true });
+
+        // Fullscreen na primeira interação
+        document.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+        }, { once: true });
+
+        // Bloqueia menu de contexto
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('contextmenu', e => e.preventDefault());
+        });
+    </script>
+</body>
+</html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <script src="render.js"></script><!-- defines canvas, ctx, draw() -->
+  <script src="input.js"></script><!-- attaches keyboard + touch listeners -->
+  <script src="game.js"></script> <!-- state, loop, boot -->
+
+</body>
+</html>
